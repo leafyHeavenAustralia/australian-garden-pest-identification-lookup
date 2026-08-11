@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Australian Garden Pest Identification Lookup</title>
+  <meta name="description" content="Filter and compare common Australian garden pests by damage clue, feeding type, plant location, hosts and first-check action.">
+  <style>
+    :root {
+      --ink:#17351f; --muted:#607466; --bg:#f5f8f3; --card:#ffffff;
+      --line:#dfe9dd; --green:#28643a; --green2:#e8f3e7; --amber:#a45b07;
+      --amberbg:#fff5df; --red:#8d2d2d; --redbg:#fff0ee; --blue:#245a74;
+      --bluebg:#eaf5f9; --shadow:0 8px 24px rgba(27,60,35,.08);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg); color:var(--ink); line-height:1.5;
+    }
+    a { color:var(--green); text-underline-offset:3px; }
+    .wrap { width:min(1420px,94vw); margin:0 auto; }
+    header {
+      background:linear-gradient(135deg,#163c24,#2f6b3f);
+      color:#fff; padding:48px 0 40px;
+    }
+    header h1 { margin:0 0 10px; font-size:clamp(2rem,4vw,3.4rem); line-height:1.05; }
+    header p { max-width:850px; margin:0; color:#e3f1e5; font-size:1.06rem; }
+    .quick {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:24px;
+    }
+    .quick div {
+      background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18);
+      border-radius:14px; padding:14px;
+    }
+    .quick strong { display:block; font-size:1.18rem; color:#fff; }
+    .quick span { color:#dbeade; font-size:.92rem; }
+    main { padding:28px 0 54px; }
+    .notice {
+      background:var(--card); border:1px solid var(--line); border-left:5px solid var(--green);
+      padding:16px 18px; border-radius:12px; box-shadow:var(--shadow); margin-bottom:18px;
+    }
+    .notice strong { color:var(--green); }
+    .controls {
+      background:var(--card); border:1px solid var(--line); border-radius:16px;
+      padding:16px; box-shadow:var(--shadow); display:grid;
+      grid-template-columns:2fr repeat(4,minmax(160px,1fr)) auto; gap:10px; align-items:end;
+      position:sticky; top:0; z-index:5;
+    }
+    label { font-size:.78rem; font-weight:700; color:var(--muted); display:block; margin-bottom:5px; }
+    input, select, button {
+      width:100%; min-height:42px; border:1px solid #cfdccc; border-radius:10px;
+      background:#fff; color:var(--ink); padding:9px 10px; font:inherit;
+    }
+    input:focus, select:focus { outline:3px solid #d5ead8; border-color:#79a883; }
+    button { background:var(--green); color:#fff; border-color:var(--green); cursor:pointer; font-weight:700; }
+    button:hover { background:#1f522f; }
+    .meta { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:14px 2px 8px; color:var(--muted); font-size:.92rem; }
+    .table-wrap {
+      background:var(--card); border:1px solid var(--line); border-radius:16px;
+      overflow:auto; box-shadow:var(--shadow);
+    }
+    table { width:100%; border-collapse:collapse; min-width:1280px; }
+    th, td { padding:12px 11px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th {
+      background:#edf5ea; color:#234c2c; position:sticky; top:0; z-index:2;
+      font-size:.82rem; letter-spacing:.01em; cursor:pointer; user-select:none;
+    }
+    th:hover { background:#e1efdd; }
+    tbody tr:hover { background:#fbfdf9; }
+    td { font-size:.9rem; }
+    .name { font-weight:800; color:#183d24; min-width:155px; }
+    .tag {
+      display:inline-block; border-radius:999px; padding:4px 8px; font-size:.75rem;
+      font-weight:700; white-space:nowrap;
+    }
+    .pest { background:var(--redbg); color:var(--red); }
+    .beneficial { background:var(--green2); color:var(--green); }
+    .mixed { background:var(--amberbg); color:var(--amber); }
+    .nuisance { background:var(--bluebg); color:var(--blue); }
+    .source {
+      margin-top:20px; color:var(--muted); font-size:.88rem;
+    }
+    .footer-note {
+      margin-top:14px; padding:14px 16px; background:#fffdf5; border:1px solid #ecdfb8;
+      border-radius:12px; color:#62562c; font-size:.9rem;
+    }
+    @media (max-width:1000px) {
+      .quick { grid-template-columns:repeat(2,1fr); }
+      .controls { grid-template-columns:1fr 1fr; position:static; }
+      .controls .search { grid-column:1/-1; }
+    }
+    @media (max-width:620px) {
+      header { padding:34px 0 30px; }
+      .quick { grid-template-columns:1fr; }
+      .controls { grid-template-columns:1fr; }
+      .controls .search { grid-column:auto; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Australian Garden Pest Identification Lookup</h1>
+    <p>Quickly compare likely garden pests by what you can actually observe: damage pattern, feeding type, where the organism hides, typical hosts and a practical first check.</p>
+    <div class="quick">
+      <div><strong>Sticky honeydew</strong><span>Start with aphids, whiteflies, scale or mealybugs.</span></div>
+      <div><strong>Ragged holes + slime</strong><span>Check at night for snails or slugs.</span></div>
+      <div><strong>Fine webbing</strong><span>Inspect leaf undersides for spider mites.</span></div>
+      <div><strong>Unexplained wilt</strong><span>Inspect roots for grubs, wireworms or root sap-feeders.</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice">
+    <strong>Quick reference:</strong> Match at least two clues before acting — the damage pattern plus the organism or its feeding location. Use the “Status” filter to separate true pests from beneficial insects and harmless lookalikes.
+  </div>
+
+  <section class="controls" aria-label="Lookup filters">
+    <div class="search">
+      <label for="search">Search any clue</label>
+      <input id="search" type="search" placeholder="e.g. honeydew, holes, citrus, roots, night">
+    </div>
+    <div>
+      <label for="status">Status</label>
+      <select id="status"><option value="">All</option></select>
+    </div>
+    <div>
+      <label for="group">Feeding / role</label>
+      <select id="group"><option value="">All</option></select>
+    </div>
+    <div>
+      <label for="location">Where to inspect</label>
+      <select id="location"><option value="">All</option></select>
+    </div>
+    <div>
+      <label for="clue">Damage clue</label>
+      <select id="clue"><option value="">All</option></select>
+    </div>
+    <div><button id="reset" type="button">Reset</button></div>
+  </section>
+
+  <div class="meta">
+    <span id="count"></span>
+    <span>Tip: click a column heading to sort.</span>
+  </div>
+
+  <div class="table-wrap">
+    <table id="pestTable">
+      <thead>
+        <tr>
+          <th data-key="name">Pest / organism ↕</th>
+          <th data-key="status">Status ↕</th>
+          <th data-key="group">Feeding / role ↕</th>
+          <th data-key="location">Where to inspect ↕</th>
+          <th data-key="appearance">Appearance ↕</th>
+          <th data-key="damage">Typical damage / clue ↕</th>
+          <th data-key="hosts">Common hosts ↕</th>
+          <th data-key="activity">Activity clue ↕</th>
+          <th data-key="action">First check / low-impact action ↕</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <p class="source">Data compiled from and expanded on this guide: <a href="https://leafyheaven.com.au/garden-pest-identification/">Australian garden pest identification guide</a>.</p>
+
+  <div class="footer-note">
+    Identification comes before treatment. Pest pressure, legal controls and suitable products vary by species, crop and Australian state or territory. For significant or unusual infestations, verify the identification with a state agriculture department, local horticultural adviser or entomology resource, and always follow product labels.
+  </div>
+</main>
+
+<script>
+const DATA = [{"name": "Aphids", "status": "Pest", "group": "Sap feeder", "location": "New growth / leaf undersides / buds", "appearance": "Small soft-bodied insects; green, black, brown or grey; often clustered", "damage": "Curled or distorted new leaves; sticky honeydew; possible sooty mould", "clue": "Honeydew / curled leaves", "hosts": "Roses, vegetables, fruit trees, ornamentals", "activity": "Often concentrated on tender growth", "action": "Inspect growing tips; hose off small colonies; conserve predators such as ladybirds and lacewings."}, {"name": "Whiteflies", "status": "Pest", "group": "Sap feeder", "location": "Leaf undersides", "appearance": "Tiny white, moth-like adults; pale scale-like immature stages under leaves", "damage": "Yellowing, weak growth and honeydew; adults flutter when foliage is disturbed", "clue": "Honeydew / yellowing", "hosts": "Tomatoes, herbs, vegetables, ornamentals", "activity": "Adults lift off in a small white cloud when leaves are moved", "action": "Check leaf undersides; remove heavily infested leaves; use monitoring traps where appropriate."}, {"name": "Scale insects", "status": "Pest", "group": "Sap feeder", "location": "Stems / twigs / leaf veins", "appearance": "Small immobile waxy, shell-like or soft bumps", "damage": "Yellowing, weak growth, honeydew on some species and sooty mould", "clue": "Waxy bumps / honeydew", "hosts": "Citrus, shrubs, indoor plants, ornamentals", "activity": "Often easiest to spot on stems and along veins", "action": "Confirm bumps are insects, not plant tissue; prune localised infestations; use targeted controls only after identification."}, {"name": "Mealybugs", "status": "Pest", "group": "Sap feeder", "location": "Leaf axils / stems / roots", "appearance": "White, cottony or powdery insects, often in sheltered crevices", "damage": "Sticky residue, distorted growth, yellowing and reduced vigour", "clue": "Cottony clusters / honeydew", "hosts": "Indoor plants, succulents, ornamentals, some fruit plants", "activity": "Hide in nodes, leaf axils and protected plant parts", "action": "Inspect crevices closely; isolate badly affected potted plants; remove small colonies manually where practical."}, {"name": "Spider mites", "status": "Pest", "group": "Sap feeder", "location": "Leaf undersides", "appearance": "Very tiny mites, often red, yellow or pale; may be hard to see without magnification", "damage": "Fine stippling or bronzing, speckled leaves and fine webbing in heavier infestations", "clue": "Fine webbing / stippling", "hosts": "Many indoor and outdoor plants", "activity": "Often build quickly in warm, dry conditions", "action": "Use a hand lens and inspect undersides; improve plant care; avoid broad treatments that remove mite predators."}, {"name": "Thrips", "status": "Pest", "group": "Sap feeder", "location": "Flowers / new leaves / leaf undersides", "appearance": "Tiny slender insects; yellow, brown or black; move quickly", "damage": "Silvery or bronzed streaking, distorted flowers or new leaves, small dark specks", "clue": "Silvering / distorted growth", "hosts": "Flowers, vegetables, ornamentals, indoor plants", "activity": "Often concealed inside flowers or tight new growth", "action": "Tap flowers over white paper to check for moving insects; remove badly damaged flowers or foliage."}, {"name": "Psyllids", "status": "Pest", "group": "Sap feeder", "location": "New growth / leaf undersides", "appearance": "Small jumping sap-feeders; nymphs may be flattened and less mobile", "damage": "Leaf curl, pits, galls or distorted new growth; some produce honeydew", "clue": "Curled leaves / pits / galls", "hosts": "Citrus, lilly pilly and other shrubs/trees depending on species", "activity": "Damage is often concentrated on fresh flushes", "action": "Inspect distorted new growth and undersides; identify the host-specific psyllid before choosing management."}, {"name": "Leafhoppers", "status": "Pest", "group": "Sap feeder", "location": "Leaves / stems", "appearance": "Small wedge-shaped insects that jump or fly when disturbed", "damage": "Fine pale stippling, yellowing or distorted growth depending on species", "clue": "Stippling / jumping insects", "hosts": "Vegetables, herbs, ornamentals and many other plants", "activity": "Quick sideways movement or jumping is a useful clue", "action": "Check both leaf surfaces and nearby weeds; confirm species if damage is significant."}, {"name": "Caterpillars (general)", "status": "Pest", "group": "Chewer", "location": "Leaves / buds / flowers", "appearance": "Soft-bodied larvae with a distinct head; colour and markings vary widely", "damage": "Large or irregular holes, chewed margins, frass and missing buds", "clue": "Large holes / frass", "hosts": "Vegetables, flowers, shrubs, fruit trees", "activity": "Some feed openly; others hide by day and feed at night", "action": "Search around fresh holes for larvae and frass; hand-pick where practical; protect beneficial parasitoids."}, {"name": "Cabbage white butterfly caterpillars", "status": "Pest", "group": "Chewer", "location": "Brassica leaves", "appearance": "Green caterpillars that blend with foliage; adults are white butterflies", "damage": "Irregular holes and missing leaf tissue, especially on brassicas", "clue": "Holes on brassicas", "hosts": "Cabbage, kale, broccoli, cauliflower and related brassicas", "activity": "Check leaf undersides for eggs and young larvae", "action": "Inspect brassicas frequently; remove eggs/larvae by hand; use physical exclusion such as fine insect netting."}, {"name": "Cutworms", "status": "Pest", "group": "Chewer", "location": "Soil surface / plant bases", "appearance": "Stout caterpillars that often curl into a C-shape when disturbed", "damage": "Seedlings cut off near soil level; leaves may also be chewed", "clue": "Seedlings severed at base", "hosts": "Vegetable seedlings and young transplants", "activity": "Mostly night-feeding; hide in soil or debris by day", "action": "Check soil around damaged seedlings at dusk or early morning; remove hiding debris and protect young stems."}, {"name": "Tomato fruitworm / Helicoverpa larvae", "status": "Pest", "group": "Chewer", "location": "Fruit / flowers / leaves", "appearance": "Variable green, brown or striped caterpillars", "damage": "Entry holes in tomatoes and other fruit; feeding on buds, flowers and leaves", "clue": "Holes in fruit / frass", "hosts": "Tomatoes, capsicum, corn, legumes and other crops", "activity": "Larvae may feed partly hidden inside fruit or flowers", "action": "Inspect flowers and developing fruit; remove infested fruit/larvae; use crop protection and selective IPM options where needed."}, {"name": "Snails", "status": "Pest", "group": "Chewer", "location": "Soil surface / lower foliage", "appearance": "Soft-bodied molluscs with visible shells", "damage": "Ragged holes, missing seedlings and slime trails", "clue": "Ragged holes / slime", "hosts": "Seedlings, leafy vegetables, herbs, ornamentals", "activity": "Most active at night and after rain or in cool, damp conditions", "action": "Inspect after dark or early morning; remove shelter sites and hand-pick where practical."}, {"name": "Slugs", "status": "Pest", "group": "Chewer", "location": "Soil surface / lower foliage", "appearance": "Shell-less soft-bodied molluscs", "damage": "Large irregular holes, surface rasping and slime trails", "clue": "Ragged holes / slime", "hosts": "Herbs, vegetables, seedlings and ornamentals", "activity": "Most active at night and in damp weather", "action": "Inspect at night; reduce damp hiding places near vulnerable plants; hand-pick where practical."}, {"name": "Earwigs", "status": "Mixed / context dependent", "group": "Chewer / predator", "location": "Flowers / fruit / mulch / crevices", "appearance": "Elongated brown insects with forceps-like pincers at the rear", "damage": "May chew seedlings, flowers or fruit, but can also prey on other small pests", "clue": "Chewed soft tissue + earwigs present", "hosts": "Seedlings, flowers, fruit; also found in general garden habitat", "activity": "Mostly nocturnal and hides in dark crevices by day", "action": "Confirm that earwigs are causing the damage before control; inspect at night and use rolled-cardboard traps for monitoring."}, {"name": "Grasshoppers", "status": "Pest", "group": "Chewer", "location": "Leaves / stems", "appearance": "Medium to large jumping insects with enlarged hind legs", "damage": "Irregular chewing, missing leaf edges and sometimes stripped foliage", "clue": "Large bites / jumping insects", "hosts": "Vegetables, ornamentals, grasses and many other plants", "activity": "Usually visible during the day; jump when approached", "action": "Inspect plants and nearby weeds; protect small valuable plants with physical barriers if pressure is high."}, {"name": "Flea beetles", "status": "Pest", "group": "Chewer", "location": "Leaves", "appearance": "Very small beetles that jump quickly when disturbed", "damage": "Many tiny round 'shot holes' or pinholes in leaves", "clue": "Tiny pinholes / shot holes", "hosts": "Brassicas, eggplant and other vegetables depending on species", "activity": "Adults jump like fleas when leaves are touched", "action": "Check young plants for shot-hole damage; use crop covers where appropriate and keep seedlings growing strongly."}, {"name": "Leaf miners", "status": "Pest", "group": "Leaf miner", "location": "Inside leaves", "appearance": "Larvae remain hidden between leaf surfaces; adults vary by species", "damage": "Winding tunnels, blotches or translucent mines inside leaves", "clue": "Serpentine mines", "hosts": "Vegetables, citrus, ornamentals and many other plants", "activity": "The mine pattern is often more obvious than the insect", "action": "Remove a small number of mined leaves; avoid unnecessary broad-spectrum sprays that can disrupt parasitoids."}, {"name": "Fungus gnats", "status": "Pest / nuisance", "group": "Root-zone feeder", "location": "Moist potting mix / soil surface", "appearance": "Small dark delicate flies; larvae are translucent with dark head capsules", "damage": "Adults are mostly nuisance; larvae can damage fine roots, especially in seedlings or stressed plants", "clue": "Small flies over wet mix", "hosts": "Potted plants, seedlings, propagation areas", "activity": "Favoured by persistently moist organic potting media", "action": "Let the surface dry appropriately between waterings; improve drainage; use sticky cards to monitor adults."}, {"name": "Root-feeding grubs", "status": "Pest", "group": "Root-zone feeder", "location": "Soil / roots", "appearance": "Beetle larvae; often pale, thick-bodied grubs, sometimes C-shaped", "damage": "Poor growth, wilting, yellowing and damaged root systems", "clue": "Root loss / unexplained wilt", "hosts": "Lawns, ornamentals, vegetables and other plants depending on species", "activity": "Hidden below ground, so symptoms can resemble watering or nutrient problems", "action": "Inspect roots and surrounding soil before treating; identify the grub group because management varies."}, {"name": "Wireworms", "status": "Pest", "group": "Root-zone feeder", "location": "Soil / roots / underground stems", "appearance": "Narrow, firm, yellow-brown click-beetle larvae", "damage": "Chewed roots, underground stems, tubers or germinating seeds", "clue": "Underground chewing", "hosts": "Vegetables and other crops, especially in soil with suitable habitat", "activity": "Remain in soil for long periods and are rarely seen above ground", "action": "Check soil around affected roots; rotate and manage planting areas where recurring damage is confirmed."}, {"name": "Root aphids", "status": "Pest", "group": "Root-zone sap feeder", "location": "Roots / soil line", "appearance": "Small aphid-like insects on roots; colours vary", "damage": "Stunting, yellowing, wilting and weak growth despite apparently adequate care", "clue": "Root colonies / stunting", "hosts": "Various ornamentals, herbs and crops depending on species", "activity": "Hidden root colonies make diagnosis easy to confuse with nutrient or watering issues", "action": "Inspect roots of persistently declining plants; isolate affected pots and confirm identification before treatment."}, {"name": "Root mealybugs", "status": "Pest", "group": "Root-zone sap feeder", "location": "Roots / pot drainage holes", "appearance": "White waxy or cottony insects on roots and in potting mix", "damage": "Slow growth, yellowing, wilting and reduced root performance", "clue": "White wax on roots", "hosts": "Potted ornamentals, succulents and other susceptible plants", "activity": "May only be noticed during repotting or root inspection", "action": "Inspect roots and pot edges; isolate infested containers; clean pots and refresh growing media where appropriate."}, {"name": "Queensland fruit fly", "status": "Pest", "group": "Fruit feeder", "location": "Ripening fruit", "appearance": "Small brownish fruit fly; larvae are pale maggots inside infested produce", "damage": "Sting marks, soft or collapsing fruit, internal maggots and premature fruit drop", "clue": "Maggots inside fruit", "hosts": "Many fruits and some fruiting vegetables", "activity": "Risk rises as suitable fruit ripens; activity is strongly seasonal and climate dependent", "action": "Monitor, harvest promptly, remove fallen/infested produce and use fine exclusion netting or other locally recommended IPM measures."}, {"name": "Ladybirds", "status": "Beneficial", "group": "Predator", "location": "Leaves / stems near prey", "appearance": "Rounded beetles; adults often red/orange with markings; larvae are elongated and alligator-like", "damage": "Usually none; both adults and larvae of many species prey on aphids and other pests", "clue": "Predator near aphid colonies", "hosts": "Found wherever prey is available", "activity": "Often seen around aphid, scale or mealybug infestations", "action": "Do not treat as a pest; preserve where possible and verify unusual species if plant damage is suspected."}, {"name": "Lacewings", "status": "Beneficial", "group": "Predator", "location": "Leaves / stems near prey", "appearance": "Adults have delicate net-veined wings; larvae have sickle-like jaws", "damage": "Usually none; larvae prey on aphids, whiteflies and other soft-bodied insects", "clue": "Predator near soft-bodied pests", "hosts": "General garden habitat", "activity": "Larvae are active hunters; adults may be attracted to lights", "action": "Protect from unnecessary broad-spectrum sprays; retain flowering habitat where practical."}, {"name": "Hoverflies", "status": "Beneficial", "group": "Predator / pollinator", "location": "Flowers / foliage near aphids", "appearance": "Adults resemble small bees or wasps but hover in flight; larvae are legless maggot-like predators", "damage": "Usually none; adults pollinate and larvae of many species feed on aphids", "clue": "Hovering adult / larvae near aphids", "hosts": "Flowering gardens and plants with aphid colonies", "activity": "Adults often hover over flowers in daylight", "action": "Do not treat as a pest; provide flowering plants and avoid disrupting larvae around aphid colonies."}, {"name": "Native bees", "status": "Beneficial", "group": "Pollinator", "location": "Flowers / nesting sites", "appearance": "Highly variable; generally bee-like with hairy bodies adapted for pollen collection", "damage": "Usually none; primarily pollinators", "clue": "Visits flowers without leaf damage", "hosts": "Flowering plants", "activity": "Day-active around blooms", "action": "Do not treat as a pest; protect flowering resources and nesting habitat."}, {"name": "Predatory wasps", "status": "Beneficial", "group": "Predator / parasitoid", "location": "Foliage / flowers / near host pests", "appearance": "Highly variable small to medium wasps; many parasitoid species are tiny", "damage": "Usually none to plants; many attack caterpillars, aphids or other pests", "clue": "Wasps investigating pest colonies", "hosts": "General garden habitat", "activity": "Often associated with pest hosts or flowering plants", "action": "Avoid unnecessary insecticide use; preserve flowering habitat and allow parasitoids to work."}, {"name": "Leafcutter bees", "status": "Beneficial / usually harmless", "group": "Pollinator", "location": "Leaves / flowers", "appearance": "Bee-like pollinators; females cut neat leaf pieces for nest construction", "damage": "Smooth semicircular or circular cuts from leaf edges; usually cosmetic", "clue": "Clean semicircular leaf cuts", "hosts": "Roses and many other broadleaf plants", "activity": "Neat cuts appear without ragged chewing or slime", "action": "Usually no control needed; recognise the distinctive cuts and preserve these pollinators."}];
+let rows = [...DATA];
+let sortKey = "name";
+let sortDir = 1;
+
+const $ = (id) => document.getElementById(id);
+const fields = ["status","group","location","clue"];
+
+function uniqueValues(key) {
+  return [...new Set(DATA.map(x => x[key]))].sort((a,b)=>a.localeCompare(b));
+}
+function fillFilters() {
+  fields.forEach(key => {
+    const sel = $(key);
+    uniqueValues(key).forEach(v => {
+      const o = document.createElement("option");
+      o.value = v; o.textContent = v; sel.appendChild(o);
+    });
+  });
+}
+function statusClass(status) {
+  if (status.startsWith("Beneficial")) return "beneficial";
+  if (status.startsWith("Mixed")) return "mixed";
+  if (status.includes("nuisance")) return "nuisance";
+  return "pest";
+}
+function applyFilters() {
+  const q = $("search").value.trim().toLowerCase();
+  rows = DATA.filter(item => {
+    const hitQ = !q || Object.values(item).join(" ").toLowerCase().includes(q);
+    return hitQ && fields.every(k => !$(k).value || item[k] === $(k).value);
+  });
+  sortRows();
+  render();
+}
+function sortRows() {
+  rows.sort((a,b) => {
+    const av = String(a[sortKey] || "");
+    const bv = String(b[sortKey] || "");
+    return av.localeCompare(bv, undefined, {numeric:true}) * sortDir;
+  });
+}
+function render() {
+  const body = document.querySelector("#pestTable tbody");
+  body.innerHTML = "";
+  rows.forEach(item => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="name">${item.name}</td>
+      <td><span class="tag ${statusClass(item.status)}">${item.status}</span></td>
+      <td>${item.group}</td>
+      <td>${item.location}</td>
+      <td>${item.appearance}</td>
+      <td>${item.damage}</td>
+      <td>${item.hosts}</td>
+      <td>${item.activity}</td>
+      <td>${item.action}</td>`;
+    body.appendChild(tr);
+  });
+  $("count").textContent = `${rows.length} of ${DATA.length} entries shown`;
+}
+document.querySelectorAll("th[data-key]").forEach(th => {
+  th.addEventListener("click", () => {
+    const key = th.dataset.key;
+    if (sortKey === key) sortDir *= -1;
+    else { sortKey = key; sortDir = 1; }
+    sortRows(); render();
+  });
+});
+["search", ...fields].forEach(id => $(id).addEventListener(id === "search" ? "input" : "change", applyFilters));
+$("reset").addEventListener("click", () => {
+  $("search").value = "";
+  fields.forEach(k => $(k).value = "");
+  sortKey = "name"; sortDir = 1;
+  applyFilters();
+});
+fillFilters();
+applyFilters();
+</script>
+</body>
+</html>
